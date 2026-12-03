@@ -49,6 +49,24 @@
     h3 { margin:0 0 7px; font-size:1.15rem; }
     .card p { margin:0; color:var(--muted); font-size:.94rem; }
     .note { margin-top:18px; padding:14px 16px; border-left:3px solid var(--lime); border-radius:0 8px 8px 0; background:#ffffff08; color:var(--muted); font-size:.92rem; }
+    .deck-title { margin:34px 0 4px; font-size:1.1rem; letter-spacing:.01em; }
+    .deck-hint { margin:0; color:var(--muted); font-size:.86rem; }
+    .deck { display:flex; justify-content:center; align-items:flex-end; padding:30px 0 34px; }
+    .pcard { position:relative; flex:0 0 auto; width:130px; height:200px; margin:0 -15px; padding:10px; display:flex; flex-direction:column; border:1px solid #ffffff22; border-radius:13px; background:linear-gradient(165deg,#2a3352 0%,#1a2033 55%,#0e1220 100%); box-shadow:0 16px 30px #0000007a; transform:translateY(var(--y,0)) rotate(var(--r,0)); transform-origin:50% 88%; transition:transform .34s cubic-bezier(.2,.7,.3,1),box-shadow .34s; outline:none; cursor:pointer; }
+    .pcard:hover, .pcard:focus { transform:translateY(-18px) rotate(0) scale(1.07); z-index:9; box-shadow:0 26px 48px #000000b3; }
+    .pcard-art { position:relative; flex:1; display:grid; place-items:center; overflow:hidden; border:1px solid #ffffff12; border-radius:9px; background:linear-gradient(140deg,#2f3a6b,#3f2a63); font-size:2rem; }
+    .pcard:nth-child(1) .pcard-art { background:linear-gradient(140deg,#5c2233,#241019); }
+    .pcard:nth-child(2) .pcard-art { background:linear-gradient(140deg,#243a52,#0f1a26); }
+    .pcard:nth-child(3) .pcard-art { background:linear-gradient(140deg,#2b4a3a,#10201a); }
+    .pcard:nth-child(4) .pcard-art { background:linear-gradient(140deg,#40325e,#1a1428); }
+    .pcard:nth-child(5) .pcard-art { background:linear-gradient(140deg,#4a3a20,#1d160b); }
+    .pcard:nth-child(6) .pcard-art { background:linear-gradient(140deg,#2a2f3d,#0d1017); }
+    .pcard-extra { position:absolute; inset:0; display:grid; place-items:center; padding:11px; background:linear-gradient(160deg,#0a0e18f0,#0a0e18fa); color:#d8dcea; font-size:.76rem; line-height:1.45; text-align:center; opacity:0; transform:translateY(8px); transition:opacity .3s,transform .3s; }
+    .pcard:hover .pcard-extra, .pcard:focus .pcard-extra { opacity:1; transform:none; }
+    .pcard-body { padding:8px 10px 0 0; }
+    .pcard-tag { display:block; color:var(--lime); font-size:.58rem; font-weight:750; letter-spacing:.11em; text-transform:uppercase; }
+    .pcard h4 { margin:2px 0 0; font-size:.88rem; line-height:1.25; }
+    .pcard-game { display:block; margin-bottom:6px; color:var(--lime); font-size:.58rem; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
     .about { display:grid; grid-template-columns:1.2fr .8fr; gap:24px; padding:27px; border:1px solid #ffffff14; border-radius:18px; background:#191e2dba; }
     .about p { margin:8px 0 0; color:var(--muted); }
     .skills { display:flex; flex-wrap:wrap; align-content:center; gap:9px; }
@@ -59,6 +77,7 @@
     header, main, footer { position:relative; z-index:1; }
     @media (max-width:700px) { .hero { grid-template-columns:1fr; gap:26px; padding:56px 0 44px; } .hero-photo { order:-1; width:140px; height:140px; } .hero-photo span { font-size:2.4rem; } .section-head { display:block; } .section-head p { margin-top:8px; } .grid { grid-template-columns:1fr; } .art { min-height:125px; } .art img { height:125px; } .about { grid-template-columns:1fr; } nav ul { gap:12px; } nav a { font-size:.85rem; } }
     @media (max-width:430px) { nav { align-items:flex-start; flex-direction:column; } nav ul { flex-wrap:wrap; } .wrap { width:min(100% - 28px,1080px); } }
+    @media (max-width:700px) { .deck { flex-wrap:wrap; gap:14px; padding:18px 0 24px; } .pcard { width:calc(50% - 7px); max-width:170px; height:216px; margin:0; transform:none; } .deck:hover .pcard, .pcard:hover, .pcard:focus { margin:0; transform:none; box-shadow:0 16px 30px #0000007a; } }
   </style>
 </head>
 <body>
@@ -104,6 +123,35 @@
           <article class="card">
             <div class="art"><img src="img/juego-2.jpg" alt="Captura del juego 2"></div>
             <div class="card-body"><span class="tag">Proyecto 02</span><h3>Ristil Sac 2</h3><p>El regreso del asesino más buscado vuelve a causar terror: otros detectives deberán atraparlo para detener sus locuras.</p></div>
+          </article>
+        </div>
+
+        <h3 class="deck-title">Personajes de mis juegos</h3>
+        <p class="deck-hint">Pasa el mouse sobre cada carta (o toca en el móvil) para ver más.</p>
+        <div class="deck">
+          <article class="pcard" style="--r:-15deg;--y:16px" tabindex="0">
+            <div class="pcard-art"><span aria-hidden="true">🩸</span><div class="pcard-extra"><div><span class="pcard-game">Ristil Sac 1</span><p>[Aquí va su historia]</p></div></div></div>
+            <div class="pcard-body"><span class="pcard-tag">Ristil 1</span><h4>El Psicópata</h4></div>
+          </article>
+          <article class="pcard" style="--r:-9deg;--y:7px" tabindex="0">
+            <div class="pcard-art"><span aria-hidden="true">🕵️</span><div class="pcard-extra"><div><span class="pcard-game">Ristil Sac 2</span><p>[Aquí va su historia]</p></div></div></div>
+            <div class="pcard-body"><span class="pcard-tag">Ristil 2</span><h4>Detective Nocturno</h4></div>
+          </article>
+          <article class="pcard" style="--r:-3deg;--y:0" tabindex="0">
+            <div class="pcard-art"><span aria-hidden="true">👽</span><div class="pcard-extra"><div><span class="pcard-game">Guerras secretas universales</span><p>[Aquí va su historia]</p></div></div></div>
+            <div class="pcard-body"><span class="pcard-tag">Guerras</span><h4>Comandante Sirlit</h4></div>
+          </article>
+          <article class="pcard" style="--r:3deg;--y:0" tabindex="0">
+            <div class="pcard-art"><span aria-hidden="true">🎭</span><div class="pcard-extra"><div><span class="pcard-game">Adventure Distorsione</span><p>[Aquí va su historia]</p></div></div></div>
+            <div class="pcard-body"><span class="pcard-tag">Aventura</span><h4>El Narrador</h4></div>
+          </article>
+          <article class="pcard" style="--r:9deg;--y:7px" tabindex="0">
+            <div class="pcard-art"><span aria-hidden="true">📡</span><div class="pcard-extra"><div><span class="pcard-game">Report Alert Planet</span><p>[Aquí va su historia]</p></div></div></div>
+            <div class="pcard-body"><span class="pcard-tag">Report</span><h4>Operador 07</h4></div>
+          </article>
+          <article class="pcard" style="--r:15deg;--y:16px" tabindex="0">
+            <div class="pcard-art"><span aria-hidden="true">❓</span><div class="pcard-extra"><div><span class="pcard-game">Personaje misterioso</span><p>[Aquí va su historia]</p></div></div></div>
+            <div class="pcard-body"><span class="pcard-tag">Misterio</span><h4>Desconocido</h4></div>
           </article>
         </div>
       </section>
