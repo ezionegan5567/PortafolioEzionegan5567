@@ -11,6 +11,8 @@
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; background:radial-gradient(ellipse at 85% 0%,#29234b 0,transparent 34rem),var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    body::before { content:""; position:fixed; inset:0; z-index:-2; background:url("img/fondo-espacio.svg") center top/cover no-repeat,var(--bg); }
+    body::after { content:""; position:fixed; inset:0; z-index:-1; background:linear-gradient(180deg,#10131f4d 0,#10131f99 45%,#10131fdd 100%); pointer-events:none; }
     a { color:inherit; }
     .wrap { width:min(1080px,calc(100% - 40px)); margin:auto; }
     header { padding:22px 0; border-bottom:1px solid #ffffff15; }
